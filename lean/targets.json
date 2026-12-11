@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-154616-AF06-MuhieOteraRussoConjecture43PartitionBreadth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each finite group $G$ and each positive divisor $d$ of its order $|G|$, define\n$$\nL_d(G)=\\{x\\in G\\mid x^d=1\\},\\qquad\nb_d(G)=\\frac{|L_d(G)|}{d},\\qquad\nB(G)=\\max_{d\\mid |G|} b_d(G).\n$$\nDoes every finite group $G$ with a nontrivial subgroup partition satisfy\n$$\n|G|\\le B(G)\\bigl(B(G)+1\\bigr)?\n$$",
+          "title": "The global breadth bound for all finite groups with nontrivial partitions",
+          "value": "The inequality controls the order of a finite group from its largest normalized count of roots of the identity. It asks whether a nontrivial subgroup partition always forces this bound."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限群。对其阶数 $|G|$ 的每个正因子 $d$，定义\n$$\nL_d(G)=\\{x\\in G\\mid x^d=1\\},\\qquad\nb_d(G)=\\frac{|L_d(G)|}{d},\\qquad\nB(G)=\\max_{d\\mid |G|} b_d(G).\n$$\n每个具有非平凡子群分划的有限群 $G$ 是否都满足\n$$\n|G|\\le B(G)\\bigl(B(G)+1\\bigr)?\n$$",
+          "title": "具有非平凡分划的有限群的全局广度界",
+          "value": "该不等式用单位元的最大归一化根数控制有限群的阶。它询问非平凡子群分划是否足以保证这一界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Seid Kassaw Muhie",
+          "Daniele Ettore Otera",
+          "Francesco G. Russo"
+        ],
+        "locator": "Section Four, Conjecture Four dot Three, first sentence, on page thirteen. See Theorem Two dot One on page three for the groups quantified over.",
+        "path": "README.md",
+        "prior_credit": "Muhie, Otera, and Russo posed the conjecture. They cite Farrokhi's classification of finite groups with nontrivial partitions in Theorem Two dot One. Their Theorem One dot Four gives the bound for the symmetric group on four points, the relevant projective special linear and projective general linear groups, and the Suzuki groups. The pinned TrureTuring theorem gives the bound for partitioned groups of prime power order, Hughes–Thompson groups, and Frobenius groups.",
+        "revision": "ac2cd9546c68f3c4aea1cd53ad4987abe3850c66",
+        "sha256": "75c84ec1c376482929635c47874c53d5b506bc47067053a5ac06fd0a217a6afa"
+      },
+      "state": "preparing",
+      "target_digest": "7e8c52d8f963b8a53892221fe994bab0b7bd16a2b2ed18e82b169f2e83da6c78"
+    }
+  }
 }
