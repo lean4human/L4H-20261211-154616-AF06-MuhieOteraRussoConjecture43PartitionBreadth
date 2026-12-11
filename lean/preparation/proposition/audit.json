@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite includes order one. The existence of two distinct nontrivial subgroups excludes that case from the premise.",
+      "clause": "finite-group-domain",
+      "conclusion": "The inequality must hold for every finite group whose partition premise is inhabited.",
+      "definitions": "The order of the source group is its carrier cardinality, represented by Nat.card on the finite group type.",
+      "dependencies": "Mathlib supplies group structure, finite types and natural cardinality. The target imports only Mathlib.",
+      "hypotheses": "The outer domain is all finite groups. The implication then selects exactly the groups admitting the stated partition.",
+      "nonvacuity": "The Klein four group is an eligible finite group. The three order-two subgroups meet the required uniqueness condition.",
+      "quantifiers": "The carrier, group structure, and finiteness instance are universally quantified. The divisors are selected within each group.",
+      "scope_and_credit": "Muhie, Otera, and Russo give the finite-group domain in the introduction and identify the full partition domain in the abstract.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisor one occurs for every group order, and its root set consists of the identity. The maximum therefore has an index.",
+      "clause": "global-breadth",
+      "conclusion": "The finite supremum equals the largest local breadth and provides the breadth that occurs twice in the order bound.",
+      "definitions": "The subtype counts the elements with the required power equal to the identity. Its cardinality divided by the divisor is the local breadth.",
+      "dependencies": "Mathlib provides natural divisors, subtype cardinality and finite supremum. Frobenius divisibility explains the exact quotient.",
+      "hypotheses": "Finiteness supplies a finite root count. Membership in the divisors of the positive group order supplies a positive denominator.",
+      "nonvacuity": "In the Klein four group the divisor two counts all four elements, giving local breadth two at that divisor.",
+      "quantifiers": "For each finite group, the supremum ranges over every positive natural divisor of the order of that group.",
+      "scope_and_credit": "This matches the normalization and the divisor range of equations 1.1 through 1.3 in the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every subgroup contains the identity, so uniqueness concerns nonidentity elements. Having two distinct nontrivial members also makes each member proper.",
+      "clause": "nontrivial-partition",
+      "conclusion": "The existence of a partition with these properties triggers the order bound for the ambient finite group.",
+      "definitions": "The bottom subgroup is the subgroup containing only the identity. A Lean set gives a collection of distinct subgroup objects.",
+      "dependencies": "Mathlib provides subgroup membership and the bottom subgroup. Lean unique existence records both coverage and disjointness outside the identity.",
+      "hypotheses": "The partition premise requires at least two members and exactly one containing each nonidentity element of the ambient group.",
+      "nonvacuity": "The three order-two subgroups of the Klein four group satisfy the set condition and contain one nonidentity element each.",
+      "quantifiers": "There exists a set of subgroups. Each member is nontrivial, two members are distinct, and every nonidentity element has a unique member.",
+      "scope_and_credit": "The partition condition comes from Definition 1.2, where the authors cite Baer. Theorem 2.1 classifies groups under that condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is positive. At divisor one the root count and the quotient both equal one.",
+      "clause": "exact-local-quotient",
+      "conclusion": "The natural quotient is exact on the specified divisor range, yielding the paper’s local breadth without rounding.",
+      "definitions": "The numerator is the number of elements whose divisor-th power equals the identity. Lean divides that natural number by the divisor.",
+      "dependencies": "The first page credits the divisibility statement to Frobenius. It justifies interpreting natural division, with no added premise in the target.",
+      "hypotheses": "The finite group and positive-divisor assumptions meet the hypotheses of Frobenius divisibility. The partition is unnecessary for this count.",
+      "nonvacuity": "In the Klein four group, the root count at divisor two is four, and division by two gives an exact quotient.",
+      "quantifiers": "The divisibility theorem applies to each positive divisor of the order of each finite group, before choosing a maximum.",
+      "scope_and_credit": "The cited result is Frobenius divisibility for root counts. Conjecture 4.3 concerns the order bound after taking the maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality permits equality. Groups with only singleton partitions are outside the premise.",
+      "clause": "group-order-bound",
+      "conclusion": "The order is on the left of a weak upper-bound inequality and the product of breadth and its successor is on the right.",
+      "definitions": "The bound uses the group order, the global breadth, and the natural number obtained by adding one to that same breadth.",
+      "dependencies": "The inequality is the membership test in equation 1.7. Theorem 2.1 explains its scope in the first sentence of Conjecture 4.3.",
+      "hypotheses": "The only structural premise is a nontrivial subgroup partition, with the finite group structure already supplied by the outer binders.",
+      "nonvacuity": "The Klein four group has order four and breadth two, so its partition and upper bound provide a concrete instance.",
+      "quantifiers": "The statement requires the bound for every finite group under the existential nontrivial-partition premise.",
+      "scope_and_credit": "The original authors proposed this universal bound. The pinned TrureTuring theorem covers cases two through four, and the second-sentence witnesses address a separate proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b8eb97d3dc05112f201cf0425ee46e3ad290733425990d202a8d4d4fc37f4ad9",
+  "repository": "lean4human/L4H-20261211-154616-AF06-MuhieOteraRussoConjecture43PartitionBreadth",
+  "reviewer_operation": "site-review-OI1oFIYkWJs8dPz-xDZru2RNDRT-SYzRalCHz6EGoXg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract and the first sentence of Conjecture 4.3 on page thirteen identify all finite groups with nontrivial partitions. Theorem 2.1 gives the referenced classification. Equations 1.1 through 1.3 and 1.7 and Definition 1.2 specify the root count, exact normalization, maximum, partition hypothesis, and inequality. These are all present in the frozen manuscript and Lean implication. The second sentence has an independent existence target.",
+  "source_digest": "75c84ec1c376482929635c47874c53d5b506bc47067053a5ac06fd0a217a6afa",
+  "target_id": "proposition"
+}
