@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each finite group $G$ and each positive divisor $d$ of its order $|G|$, define",
+      "id": "finite-group-domain",
+      "lean_fragment": "∀ (G : Type u) [Group G] [Finite G],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nL_d(G)=\\{x\\in G\\mid x^d=1\\},\\qquad\nb_d(G)=\\frac{|L_d(G)|}{d},\\qquad\nB(G)=\\max_{d\\mid |G|} b_d(G).\n$$",
+      "id": "global-breadth",
+      "lean_fragment": "let breadth : ℕ :=\n      (Nat.card G).divisors.sup (fun d => Nat.card {x : G // x ^ d = 1} / d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nontrivial subgroup partition is a set of at least two distinct nontrivial subgroups such that each nonidentity element belongs to exactly one subgroup in the set.",
+      "id": "nontrivial-partition",
+      "lean_fragment": "∃ P : Set (Subgroup G),\n      (∀ H ∈ P, H ≠ ⊥) ∧\n      (∃ H ∈ P, ∃ K ∈ P, H ≠ K) ∧\n      (∀ x : G, x ≠ 1 → ∃! H, H ∈ P ∧ x ∈ H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Frobenius's divisibility theorem gives $d\\mid |L_d(G)|$ for each positive divisor $d$ of $|G|$.",
+      "id": "exact-local-quotient",
+      "lean_fragment": "Nat.card {x : G // x ^ d = 1} / d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every finite group $G$ with a nontrivial subgroup partition satisfy\n$$\n|G|\\le B(G)\\bigl(B(G)+1\\bigr)?\n$$",
+      "id": "group-order-bound",
+      "lean_fragment": "Nat.card G ≤ breadth * (breadth + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac2cd9546c68f3c4aea1cd53ad4987abe3850c66",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition formalizes the first sentence of Conjecture 4.3 for every finite group. It takes the maximum over positive divisors of the group order and uses a unique-membership condition for the subgroup partition.",
+      "credit": "Seid Kassaw Muhie, Daniele Ettore Otera, and Francesco G. Russo posed Conjecture 4.3. They cite Farrokhi for the classification and prove the bound for four of the seven families in their paper. TrureTuring contributors formalized the bound for the three remaining families individually.",
+      "motivation": "Global breadth measures how many roots of the identity a finite group has after normalization by each divisor of its order. The question asks whether a nontrivial subgroup partition forces a bound on group order in terms of that largest normalized count.",
+      "statement": "For each finite group $G$ and each positive divisor $d$ of its order $|G|$, define\n$$\nL_d(G)=\\{x\\in G\\mid x^d=1\\},\\qquad\nb_d(G)=\\frac{|L_d(G)|}{d},\\qquad\nB(G)=\\max_{d\\mid |G|} b_d(G).\n$$\nDoes every finite group $G$ with a nontrivial subgroup partition satisfy\n$$\n|G|\\le B(G)\\bigl(B(G)+1\\bigr)?\n$$",
+      "title": "The global breadth bound for all finite groups with nontrivial partitions"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题形式化了猜想四点三首句。它对所有有限群量化，在群阶的正因子上取最大值，并以每个非单位元恰好归入一个分划成员表达子群分划。",
+      "credit": "Seid Kassaw Muhie、Daniele Ettore Otera 和 Francesco G. Russo 提出猜想四点三。他们引用 Farrokhi 的分类，并在论文中证明其中四族的阶数界。TrureTuring 贡献者形式化了另外三族各自的阶数界。",
+      "motivation": "全局广度是在群阶的各个正因子上，把单位元的根数除以对应因子后取得的最大值。原作者询问非平凡子群分划是否总能保证由这一最大值给出的群阶上界。",
+      "statement": "设 $G$ 为有限群。对其阶数 $|G|$ 的每个正因子 $d$，定义\n$$\nL_d(G)=\\{x\\in G\\mid x^d=1\\},\\qquad\nb_d(G)=\\frac{|L_d(G)|}{d},\\qquad\nB(G)=\\max_{d\\mid |G|} b_d(G).\n$$\n每个具有非平凡子群分划的有限群 $G$ 是否都满足\n$$\n|G|\\le B(G)\\bigl(B(G)+1\\bigr)?\n$$",
+      "title": "具有非平凡分划的有限群的全局广度界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-154616-AF06-MuhieOteraRussoConjecture43PartitionBreadth",
+  "review_scope": {
+    "boundary_cases": "A group has positive order and its divisor set contains one. The partition premise requires two distinct nontrivial subgroups, so singleton partitions and the trivial group are excluded. The identity belongs to every subgroup and is excluded from the uniqueness condition.",
+    "correspondence": {
+      "conclusion": "Lean asserts that the group order is at most its global breadth multiplied by the successor of that breadth, under the partition hypothesis.",
+      "correspondence": "Group order is the cardinality of the carrier, the roots are counted by a subtype, natural division is exact by Frobenius divisibility, and the finite supremum computes the maximum of the normalized counts.",
+      "definitions": "Equations 1.1 through 1.3 count roots of the identity, normalize at each positive divisor, and take a maximum. Definition 1.2 prescribes unique membership and excludes one-member partitions. Equation 1.7 specifies membership in the breadth class.",
+      "hypotheses": "Lean assumes an arbitrary finite group and the existence of a set of nonidentity subgroups with at least two distinct members, assigning every nonidentity element to exactly one of them.",
+      "reviewer": "site-review-OI1oFIYkWJs8dPz-xDZru2RNDRT-SYzRalCHz6EGoXg",
+      "scope": "This is the universal first sentence, over the partitioned groups classified in Theorem 2.1. The second sentence asks a separate existence question about simple and nonsimple groups without such partitions.",
+      "source_statement": "Page thirteen, Section Four, Conjecture 4.3 first sentence, asks whether the breadth class contains all groups of Theorem 2.1. The abstract explicitly names all finite groups with nontrivial partitions as the intended domain."
+    },
+    "dependencies": "The frozen target uses Mathlib. Frobenius divisibility justifies exact division in the interpretation. Theorem 2.1 describes the scope, and the paper and pinned TrureTuring material establish separately stated family bounds.",
+    "domains": "The carrier is universe-polymorphic with a group structure and finite cardinality. The divisor and cardinality computations are over natural numbers. Partition members are subgroups of that same carrier.",
+    "nonvacuity": "The Klein four group has a partition by its three order-two subgroups. Each nonidentity element generates exactly one of those subgroups.",
+    "preparer": "site-publication-ac2cd9546c68f3c4aea1cd53ad4987abe3850c66",
+    "reviewer": "site-review-OI1oFIYkWJs8dPz-xDZru2RNDRT-SYzRalCHz6EGoXg",
+    "source_sha256": "75c84ec1c376482929635c47874c53d5b506bc47067053a5ac06fd0a217a6afa",
+    "target_digest": "7e8c52d8f963b8a53892221fe994bab0b7bd16a2b2ed18e82b169f2e83da6c78"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Seid Kassaw Muhie",
+      "Daniele Ettore Otera",
+      "Francesco G. Russo"
+    ],
+    "locator": "Section Four, Conjecture Four dot Three, first sentence, on page thirteen. See Theorem Two dot One on page three for the groups quantified over.",
+    "path": "README.md",
+    "prior_credit": "Muhie, Otera, and Russo posed the conjecture. They cite Farrokhi's classification of finite groups with nontrivial partitions in Theorem Two dot One. Their Theorem One dot Four gives the bound for the symmetric group on four points, the relevant projective special linear and projective general linear groups, and the Suzuki groups. The pinned TrureTuring theorem gives the bound for partitioned groups of prime power order, Hughes–Thompson groups, and Frobenius groups.",
+    "revision": "ac2cd9546c68f3c4aea1cd53ad4987abe3850c66",
+    "sha256": "75c84ec1c376482929635c47874c53d5b506bc47067053a5ac06fd0a217a6afa"
+  },
+  "source_digest": "75c84ec1c376482929635c47874c53d5b506bc47067053a5ac06fd0a217a6afa",
+  "sources": {
+    "README.md": {
+      "sha256": "75c84ec1c376482929635c47874c53d5b506bc47067053a5ac06fd0a217a6afa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type u) [Group G] [Finite G],\n    let breadth : ℕ :=\n      (Nat.card G).divisors.sup (fun d => Nat.card {x : G // x ^ d = 1} / d)\n    (∃ P : Set (Subgroup G),\n      (∀ H ∈ P, H ≠ ⊥) ∧\n      (∃ H ∈ P, ∃ K ∈ P, H ≠ K) ∧\n      (∀ x : G, x ≠ 1 → ∃! H, H ∈ P ∧ x ∈ H)) →\n    Nat.card G ≤ breadth * (breadth + 1)\n",
+    "state": "preparing",
+    "target_digest": "7e8c52d8f963b8a53892221fe994bab0b7bd16a2b2ed18e82b169f2e83da6c78"
+  },
+  "target_id": "proposition"
+}
